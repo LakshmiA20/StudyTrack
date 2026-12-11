@@ -110,6 +110,30 @@ message capture, or invasive monitoring.
 -   Each agent must report files changed, tests run, results,
     assumptions, and outstanding issues.
 
+## Standard Development Workflow
+
+Every development task follows these six stages:
+
+1. **Understand** — Read applicable instructions and documentation;
+   inspect the implementation, contracts, dependencies, behavior, and
+   relevant specialist ownership.
+2. **Plan** — Define scope and acceptance criteria; identify affected
+   files, dependencies, risks, validation, and any contracts requiring
+   coordination before parallel work.
+3. **Implement** — Make the smallest scoped changes; follow the existing
+   architecture and stack, respect ownership boundaries, and avoid
+   unrelated refactoring.
+4. **Validate** — Run relevant lint, typecheck, test, and build checks.
+   Never claim a check passed unless it ran successfully. Never run
+   database migrations, resets, or hosted database tests without explicit
+   authorization.
+5. **Review** — Inspect the complete Git diff; check security, RLS,
+   authorization, ownership, contracts, error handling, regressions,
+   missing tests, unresolved warnings, and unrelated user changes.
+6. **Deliver** — Summarize changes and affected files, report commands and
+   actual results, explain risks and limitations, state commit/push status,
+   and provide PR details when applicable.
+
 ## Code quality
 
 -   Strict TypeScript. Avoid `any`; explain unavoidable exceptions.
