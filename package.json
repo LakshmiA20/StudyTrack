@@ -1,0 +1,20 @@
+{
+  "name": "studytrack",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter @studytrack/web dev",
+    "build": "pnpm --filter @studytrack/web build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm --filter @studytrack/web lint",
+    "test": "pnpm -r test",
+    "test:planner:pgtap": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-planner-pgtap.ps1",
+    "supabase:start": "supabase start",
+    "supabase:reset": "supabase db reset"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "supabase": "^3.5.0",
+    "vitest": "^2.1.8"
+  }
+}
