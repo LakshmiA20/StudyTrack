@@ -175,6 +175,8 @@ h2 { font-size: clamp(1.35rem, 2vw, 1.8rem); line-height: 1.1; margin-bottom: .6
 .task-card { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
 .task-overdue { border-color: #e5b4ad; background: #fffaf8; }
 .task-heading { display: flex; align-items: center; gap: .55rem; }
+.task-subject { display: inline-flex; align-items: center; gap: .3rem; color: var(--muted); font-size: .76rem; }
+.task-subject-dot { width: 8px; height: 8px; border-radius: 50%; }
 .task-heading h3 { margin: 0; font-size: 1rem; }
 .priority-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
 .priority-low { background: #7b9c8a; }

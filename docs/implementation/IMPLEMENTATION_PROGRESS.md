@@ -86,6 +86,8 @@ Updated: 2026-12-14
   its retry action is a non-submitting button.
 - Added one-click reset controls for active Planner and Calendar filters so
   empty filtered states are recoverable without manual field-by-field changes.
+- Applied existing subject colors and labels consistently to Planner tasks and
+  Calendar deadline rows without adding new data or mutation paths.
 - Added keyboard focus entry and return behavior for the protected mobile
   navigation, with a dynamic accessible toggle label.
 - Added the documented sign-up flow to the existing authentication form,
@@ -138,6 +140,7 @@ Updated: 2026-12-14
 | Planner and Calendar filter reset validation | Passed: lint, typecheck, and 24 tests; active client-side filters expose one-click reset controls |
 | Mobile navigation focus validation | Passed: lint, typecheck, and 24 tests; browser viewport confirmation remains blocked by the local browser environment |
 | Authentication signup validation | Passed: lint, typecheck, 24 tests, and production build with 15 routes; `experimental.cpus: 1` removed the observed Windows generated-route `EPERM` race; dedicated-account browser validation remains external |
+| Planner and Calendar subject-color validation | Lint, typecheck, and 24 tests passed; the follow-up production build again hit the intermittent Windows `.next/server/app/privacy` `EPERM`, so this build is not claimed as passed |
 
 ## Final review notes
 
