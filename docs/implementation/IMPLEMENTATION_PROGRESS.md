@@ -112,6 +112,8 @@ Updated: 2026-12-14
 - Mapped both production build and production server phases to `.next-build`,
   so `next start` resolves the isolated artifact; webpack output is serialized
   to reduce Windows generated-directory races.
+- Corrected Dashboard copy so the Today metric accurately states that it
+  includes an active focus block.
 - Added keyboard focus entry and return behavior for the protected mobile
   navigation, with a dynamic accessible toggle label.
 - Added the documented sign-up flow to the existing authentication form,
@@ -173,6 +175,7 @@ Updated: 2026-12-14
 | Focus-rating trend validation | Lint, typecheck, and 16 web tests passed; a full 15-route build passed before the one-line CSS warning fix, while the clean post-fix rerun hit the intermittent Windows `.next/server/app/privacy` `EPERM`; no final build pass is claimed |
 | Isolated production build validation | Passed: webpack parallelism set to 1 and production output isolated to `.next-build`; all 15 routes generated successfully, with only existing webpack cache informational warnings |
 | Production server smoke validation | `next start` reached Ready using the isolated build; HTTP probing was blocked by the local environment refusing localhost socket access, so browser/runtime acceptance remains external |
+| Dashboard metric copy validation | Passed: lint, typecheck, shared 11/11 tests, and web 16/16 tests |
 
 ## Final review notes
 
