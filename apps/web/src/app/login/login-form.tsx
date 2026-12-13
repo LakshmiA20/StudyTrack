@@ -4,11 +4,11 @@ import { FormEvent, useState } from "react";
 import { createClient } from "../../lib/supabase/browser";
 import { signIn, signUp } from "../../services/auth.service";
 
-export default function LoginForm() {
+export default function LoginForm({ initialError }: { initialError?: string }) {
   const [mode, setMode] = useState<"sign-in" | "sign-up">("sign-in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(initialError ?? "");
   const [messageKind, setMessageKind] = useState<"error" | "success">("error");
   const [pending, setPending] = useState(false);
 
