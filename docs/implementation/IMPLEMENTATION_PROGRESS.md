@@ -88,6 +88,8 @@ Updated: 2026-12-14
 | `pnpm typecheck` after lifecycle/analytics polish | Passed |
 | `pnpm test` after lifecycle/analytics polish | Passed: shared 11 tests; validation has no test files and exits successfully |
 | `pnpm test` after web test-script wiring | Passed: shared 11 tests plus web 13 tests across 5 files |
+| Current `pnpm typecheck` | Passed across shared, validation, and web workspaces |
+| Current `pnpm build` | Passed with Next webpack cache informational warnings; 14 routes generated |
 | Landing interaction check | Passed: feature anchor, mobile menu, login and protected-route links expose valid destinations |
 
 ## Final review notes
