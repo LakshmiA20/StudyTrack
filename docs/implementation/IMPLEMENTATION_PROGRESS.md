@@ -91,6 +91,9 @@ Updated: 2026-12-14
 - Added the optional location selector to session start using the existing
   location read service and secured lifecycle RPC argument, and corrected the
   active-session subject label to derive from its open focus segment.
+- Added bounded custom analytics date ranges with profile-timezone boundaries,
+  a clearable range form, and focused validation for invalid and local-date
+  boundary cases.
 - Added keyboard focus entry and return behavior for the protected mobile
   navigation, with a dynamic accessible toggle label.
 - Added the documented sign-up flow to the existing authentication form,
@@ -145,6 +148,7 @@ Updated: 2026-12-14
 | Authentication signup validation | Passed: lint, typecheck, 24 tests, and production build with 15 routes; `experimental.cpus: 1` removed the observed Windows generated-route `EPERM` race; dedicated-account browser validation remains external |
 | Planner and Calendar subject-color validation | Lint, typecheck, and 24 tests passed; the follow-up production build again hit the intermittent Windows `.next/server/app/privacy` `EPERM`, so this build is not claimed as passed |
 | Session location validation | Lint, typecheck, and 24 tests passed; production build hit the same intermittent Windows generated-output `EPERM` under `.next/types/app/(app)/dashboard`; no hosted or database operation was performed |
+| Custom analytics range validation | Lint, typecheck, and 15 web tests passed; production build hit the recurring Windows `.next/server/app/login` `EPERM`, so this build is not claimed as passed |
 
 ## Final review notes
 

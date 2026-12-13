@@ -229,6 +229,8 @@ h2 { font-size: clamp(1.35rem, 2vw, 1.8rem); line-height: 1.1; margin-bottom: .6
 .range-tabs { display: inline-flex; width: fit-content; gap: .2rem; padding: .25rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
 .range-tab { padding: .45rem .8rem; border-radius: 999px; color: var(--muted); font-size: .88rem; text-decoration: none; }
 .range-tab-active { background: var(--accent-wash); color: var(--accent-deep); font-weight: 700; }
+.analytics-range-form { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 1rem; }
+.analytics-range-form .field { min-width: 150px; }
 .analytics-panel, .history-detail { display: grid; gap: 1rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-soft); }
 .bar-chart { display: flex; align-items: flex-end; gap: .75rem; min-height: 210px; padding-top: 1.5rem; overflow-x: auto; }
 .bar-column { display: grid; flex: 1 0 28px; min-width: 28px; gap: .5rem; color: var(--muted); font-size: .7rem; text-align: center; }

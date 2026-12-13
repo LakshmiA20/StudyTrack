@@ -1,7 +1,8 @@
-import { calendarDates, calendarRangeBounds, focusSecondsWithinBounds, localDateKey, type CalendarRange } from "@studytrack/shared";
+import { calendarDates, calendarRangeBounds, focusSecondsWithinBounds, localDateKey } from "@studytrack/shared";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Subject } from "./subject.service";
 import { aggregateSegmentSeconds } from "./analytics-calculations";
+import { analyticsRangeBounds, type AnalyticsRange } from "./analytics-range";
 
 export type AnalyticsPoint = { date: string; focusMinutes: number; breakMinutes: number; sessionCount: number };
 export type AnalyticsResponse = {
@@ -24,8 +25,8 @@ function intervalSeconds(segment: SegmentRow, start: number, end: number, now: n
   return Math.max(0, Math.floor((Math.min(segment.ended_at ? Date.parse(segment.ended_at) : now, end) - Math.max(Date.parse(segment.started_at), start)) / 1000));
 }
 
-export async function getAnalytics(client: SupabaseClient, timeZone: string, dailyGoalMinutes: number, range: CalendarRange, reference = new Date()): Promise<AnalyticsResponse> {
-  const bounds = calendarRangeBounds(timeZone, range, reference);
+export async function getAnalytics(client: SupabaseClient, timeZone: string, dailyGoalMinutes: number, range: AnalyticsRange, reference = new Date()): Promise<AnalyticsResponse> {
+  const bounds = analyticsRangeBounds(timeZone, range, reference);
   const startIso = new Date(bounds.start).toISOString();
   const endIso = new Date(bounds.end).toISOString();
   const [{ data: segmentData, error: segmentError }, { data: sessionData, error: sessionError }, { data: subjectData, error: subjectError }, { data: locationData, error: locationError }] = await Promise.all([
