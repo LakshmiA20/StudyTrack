@@ -192,9 +192,9 @@ export default function SessionWorkspace({ initialSession, subjects, timeZone }:
           ) : (
             <label className="field"><span>Next topic <em>optional</em></span><input value={resumeTopic} onChange={(event) => setResumeTopic(event.target.value)} maxLength={200} disabled={action.isPending} placeholder="Keep the previous topic or change it" /></label>
           )}
-          <div className="action-row">
-            {openSession.session.status === "active" ? <button className="button button-secondary" type="button" onClick={runPause} disabled={action.isPending}>Pause and rate</button> : <button className="button" type="button" onClick={runResume} disabled={action.isPending}>Resume focus</button>}
-            <button className="button button-danger" type="button" onClick={runEnd} disabled={action.isPending}>End session</button>
+          <div className="action-row" aria-busy={action.isPending}>
+            {openSession.session.status === "active" ? <button className="button button-secondary" type="button" onClick={runPause} disabled={action.isPending}>{action.isPending ? "Saving…" : "Pause and rate"}</button> : <button className="button" type="button" onClick={runResume} disabled={action.isPending}>{action.isPending ? "Saving…" : "Resume focus"}</button>}
+            <button className="button button-danger" type="button" onClick={runEnd} disabled={action.isPending}>{action.isPending ? "Saving…" : "End session"}</button>
           </div>
         </section>
       ) : null}
