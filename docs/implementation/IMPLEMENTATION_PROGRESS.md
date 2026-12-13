@@ -63,6 +63,8 @@ Updated: 2026-12-14
 - Removed the stale lifecycle retry-hook dependency; lint now completes without warnings or errors.
 - Added an accessible analytics chart summary and a direct empty-state action to start a session.
 - Added the web package Vitest script so root `pnpm test` executes frontend regression tests instead of skipping the web workspace.
+- Added duplicate-submit protection and pending-state feedback to sign-in.
+- Added root not-found and unexpected-error recovery pages.
 
 ## Validation log
 
@@ -90,6 +92,7 @@ Updated: 2026-12-14
 | `pnpm test` after web test-script wiring | Passed: shared 11 tests plus web 13 tests across 5 files |
 | Current `pnpm typecheck` | Passed across shared, validation, and web workspaces |
 | Current `pnpm build` | Passed with Next webpack cache informational warnings; 14 routes generated |
+| Current full validation after auth/error-state polish | Passed: lint, typecheck, 24 tests, and production build |
 | Landing interaction check | Passed: feature anchor, mobile menu, login and protected-route links expose valid destinations |
 
 ## Final review notes
