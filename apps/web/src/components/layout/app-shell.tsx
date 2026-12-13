@@ -26,6 +26,7 @@ export default function AppShell({ email, children }: AppShellProps) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState(false);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -41,11 +42,13 @@ export default function AppShell({ email, children }: AppShellProps) {
   async function signOut() {
     if (signingOut) return;
     setSigningOut(true);
+    setSignOutError(false);
     try {
       await signOutUser(createClient());
       window.location.assign("/login");
     } catch {
       setSigningOut(false);
+      setSignOutError(true);
     }
   }
 
@@ -87,6 +90,7 @@ export default function AppShell({ email, children }: AppShellProps) {
           <button className="quiet-button" type="button" onClick={signOut} disabled={signingOut}>
             {signingOut ? "Signing out…" : "Sign out"}
           </button>
+          {signOutError ? <p className="form-hint" role="alert">Sign out failed. Check your connection and try again.</p> : null}
         </div>
       </aside>
 

@@ -141,6 +141,9 @@ export default function SessionWorkspace({ initialSession, subjects, timeZone }:
 
   return (
     <div className="session-workspace">
+      <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        {action.isPending ? "Saving session change." : openSession ? `${openSession.session.status === "active" ? "Focus" : "Break"} session in progress.` : completedSession ? "Session complete." : "Session ready to start."}
+      </p>
       <section className="session-hero">
         <div>
           <p className="label">{openSession ? (openSession.session.status === "active" ? "Focus in progress" : "Break in progress") : "Session workspace"}</p>

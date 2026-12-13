@@ -78,6 +78,8 @@ Updated: 2026-12-14
   export, retention, and support decisions.
 - Added a private-pilot operations template covering support intake, incident
   triage, known limitations, and release evidence.
+- Added a polite live status announcement for session state changes and a
+  visible sign-out recovery message when authentication sign-out fails.
 
 ## Validation log
 
@@ -118,6 +120,7 @@ Updated: 2026-12-14
 | Current production build after session action feedback | Passed with `NEXT_PRIVATE_BUILD_WORKER=1`; Next 15.5.29 generated all 14 routes; only webpack cache informational warnings remain |
 | Landing interaction check | Passed: feature anchor, mobile menu, login and protected-route links expose valid destinations |
 | Privacy overview and pilot-operations validation | Passed: lint, typecheck, 24 tests, and production build; build generated 15 routes including `/privacy` after one transient Windows `.next` EPERM retry |
+| Accessibility recovery validation | Lint, typecheck, and 24 tests passed; production build was retried three times and remained blocked by intermittent Windows `EPERM` errors creating generated `.next` route directories; direct `.next` create/remove permissions probe passed |
 
 ## Final review notes
 
