@@ -72,10 +72,12 @@ export async function getAnalytics(client: SupabaseClient, timeZone: string, dai
   });
   const ratings = closedFocus.filter((segment) => segment.focus_rating !== null).map((segment) => segment.focus_rating as number);
   const distribution = [1, 2, 3, 4, 5].map((rating) => ({ rating, count: ratings.filter((value) => value === rating).length }));
+  const isSingleLocalDay = bounds.startDate === bounds.endDate;
+  const goalFocusSeconds = focusSeconds + (isSingleLocalDay ? liveFocusSeconds : 0);
   return {
     range: { startDate: bounds.startDate, endDate: bounds.endDate, timezone: timeZone },
     totals: { focusMinutes: minutes(focusSeconds), breakMinutes: minutes(breakSeconds), sessionCount: sessions.length, averageFocusBlockMinutes: closedFocus.length ? minutes(focusSeconds / closedFocus.length) : null, averageSessionDurationMinutes: sessions.filter((session) => session.ended_at).length ? minutes(sessions.filter((session) => session.ended_at).reduce((sum, session) => sum + (Date.parse(session.ended_at as string) - Date.parse(session.started_at)) / 1000, 0) / sessions.filter((session) => session.ended_at).length) : null },
-    goal: { goalMinutes: dailyGoalMinutes, focusedMinutes: minutes(focusSeconds + liveFocusSeconds), progressRatio: dailyGoalMinutes ? Math.min(1, (focusSeconds + liveFocusSeconds) / 60 / dailyGoalMinutes) : 0, includesLiveFocus: liveFocusSeconds > 0 },
+    goal: { goalMinutes: dailyGoalMinutes, focusedMinutes: minutes(goalFocusSeconds), progressRatio: isSingleLocalDay && dailyGoalMinutes ? Math.min(1, goalFocusSeconds / 60 / dailyGoalMinutes) : 0, includesLiveFocus: isSingleLocalDay && liveFocusSeconds > 0 },
     bySubject: [...subjectTotals.entries()].map(([subjectId, seconds]) => ({ subjectId, subjectName: subjects.get(subjectId) ?? "Unknown subject", focusMinutes: minutes(seconds) })).sort((a, b) => b.focusMinutes - a.focusMinutes),
     byLocation: [...locationTotals.entries()].map(([locationId, seconds]) => ({ locationId, locationName: locationId ? locations.get(locationId) ?? null : null, focusMinutes: minutes(seconds) })).sort((a, b) => b.focusMinutes - a.focusMinutes),
     ratings: { distribution, average: ratings.length ? Math.round((ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length) * 10) / 10 : null },

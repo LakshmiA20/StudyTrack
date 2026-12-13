@@ -69,7 +69,7 @@ AnalyticsResponse contains:
 - ratings: distribution of rating/count, average nullable, trend of date/average nullable
 - daily: array of date, focusMinutes, breakMinutes, sessionCount
 
-Analytics split segment durations at local calendar boundaries in the profile timezone. Historical totals use closed segments only. Live daily goal progress may include the open focus segment and sets includesLiveFocus to true.
+Analytics split segment durations at local calendar boundaries in the profile timezone. Historical totals use closed segments only. Live goal progress is calculated only for a single local day; it may include the open focus segment and sets includesLiveFocus to true. Multi-day and custom-range responses keep goal progress at zero rather than comparing against one daily target.
 
 ## History and settings structures
 

@@ -101,6 +101,8 @@ Updated: 2026-12-14
   interoperable `flex-end` values after build warning review.
 - Hardened the auth callback so missing or failed code exchanges return a
   fixed, user-facing login recovery message without exposing provider errors.
+- Scoped analytics live goal progress to a single local day and replaced the
+  misleading multi-day daily-goal comparison with an explicit context state.
 - Added keyboard focus entry and return behavior for the protected mobile
   navigation, with a dynamic accessible toggle label.
 - Added the documented sign-up flow to the existing authentication form,
@@ -158,6 +160,7 @@ Updated: 2026-12-14
 | Custom analytics range validation | Lint, typecheck, and 15 web tests passed; production build hit the recurring Windows `.next/server/app/login` `EPERM`, so this build is not claimed as passed |
 | Dashboard rhythm validation | Passed: lint, typecheck, 15 web tests, and production build generated all 15 routes; corrected two CSS autoprefixer warnings from the new rhythm bars |
 | Auth callback recovery validation | Passed: lint, typecheck, 15 web tests, and production build generated all 15 routes; callback failures use a fixed login recovery message |
+| Analytics goal-scope validation | Lint, typecheck, and 15 web tests passed; production build hit the intermittent Windows `.next/types/app/privacy` `EPERM`, so this build is not claimed as passed |
 
 ## Final review notes
 
