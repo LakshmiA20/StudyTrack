@@ -73,6 +73,11 @@ Updated: 2026-12-14
 - Added a private-pilot readiness checklist covering privacy, support, browser acceptance, accessibility, and release evidence.
 - Added explicit pending feedback to history deletion/retry controls without changing secured lifecycle behavior.
 - Added explicit pending labels and `aria-busy` state to session pause, resume, and end controls.
+- Added a public privacy overview that accurately describes stored study data,
+  avoids claims beyond the current product, and calls out unresolved deletion,
+  export, retention, and support decisions.
+- Added a private-pilot operations template covering support intake, incident
+  triage, known limitations, and release evidence.
 
 ## Validation log
 
@@ -112,6 +117,7 @@ Updated: 2026-12-14
 | Current production build after planner action locking | Passed on retry with `NEXT_PRIVATE_BUILD_WORKER=1`; first attempt hit an intermittent Windows `.next` EPERM while creating generated output |
 | Current production build after session action feedback | Passed with `NEXT_PRIVATE_BUILD_WORKER=1`; Next 15.5.29 generated all 14 routes; only webpack cache informational warnings remain |
 | Landing interaction check | Passed: feature anchor, mobile menu, login and protected-route links expose valid destinations |
+| Privacy overview and pilot-operations validation | Passed: lint, typecheck, 24 tests, and production build; build generated 15 routes including `/privacy` after one transient Windows `.next` EPERM retry |
 
 ## Final review notes
 
