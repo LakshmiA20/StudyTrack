@@ -88,6 +88,11 @@ Updated: 2026-12-14
   empty filtered states are recoverable without manual field-by-field changes.
 - Added keyboard focus entry and return behavior for the protected mobile
   navigation, with a dynamic accessible toggle label.
+- Added the documented sign-up flow to the existing authentication form,
+  including email-confirmation messaging and accessible success/error states.
+- Limited Next production-build worker concurrency to one CPU to avoid the
+  reproducible Windows generated-route directory race; this affects build
+  stability only, not runtime request handling.
 
 ## Validation log
 
@@ -132,6 +137,7 @@ Updated: 2026-12-14
 | History filter reset validation | Passed: lint, typecheck, and 24 tests; active filters now expose a direct `/history` reset link |
 | Planner and Calendar filter reset validation | Passed: lint, typecheck, and 24 tests; active client-side filters expose one-click reset controls |
 | Mobile navigation focus validation | Passed: lint, typecheck, and 24 tests; browser viewport confirmation remains blocked by the local browser environment |
+| Authentication signup validation | Passed: lint, typecheck, 24 tests, and production build with 15 routes; `experimental.cpus: 1` removed the observed Windows generated-route `EPERM` race; dedicated-account browser validation remains external |
 
 ## Final review notes
 
