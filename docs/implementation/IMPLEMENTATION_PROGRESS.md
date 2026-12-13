@@ -108,7 +108,9 @@ Updated: 2026-12-14
 | Pilot-readiness metadata/checklist validation | Passed: lint, typecheck, 24 tests, and production build with 14 routes |
 | History action feedback validation | Passed: lint, typecheck, and 24 tests |
 | Session action feedback validation | Passed: lint, typecheck, and 24 tests |
+| Interactive-control audit | Passed: visible button controls have explicit button/submit semantics and wired handlers; no placeholder button declarations found in app/components |
 | Current production build after planner action locking | Passed on retry with `NEXT_PRIVATE_BUILD_WORKER=1`; first attempt hit an intermittent Windows `.next` EPERM while creating generated output |
+| Current production build after session action feedback | Passed with `NEXT_PRIVATE_BUILD_WORKER=1`; Next 15.5.29 generated all 14 routes; only webpack cache informational warnings remain |
 | Landing interaction check | Passed: feature anchor, mobile menu, login and protected-route links expose valid destinations |
 
 ## Final review notes
