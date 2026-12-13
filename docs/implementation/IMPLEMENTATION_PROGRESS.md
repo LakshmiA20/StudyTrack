@@ -88,6 +88,9 @@ Updated: 2026-12-14
   empty filtered states are recoverable without manual field-by-field changes.
 - Applied existing subject colors and labels consistently to Planner tasks and
   Calendar deadline rows without adding new data or mutation paths.
+- Added the optional location selector to session start using the existing
+  location read service and secured lifecycle RPC argument, and corrected the
+  active-session subject label to derive from its open focus segment.
 - Added keyboard focus entry and return behavior for the protected mobile
   navigation, with a dynamic accessible toggle label.
 - Added the documented sign-up flow to the existing authentication form,
@@ -141,6 +144,7 @@ Updated: 2026-12-14
 | Mobile navigation focus validation | Passed: lint, typecheck, and 24 tests; browser viewport confirmation remains blocked by the local browser environment |
 | Authentication signup validation | Passed: lint, typecheck, 24 tests, and production build with 15 routes; `experimental.cpus: 1` removed the observed Windows generated-route `EPERM` race; dedicated-account browser validation remains external |
 | Planner and Calendar subject-color validation | Lint, typecheck, and 24 tests passed; the follow-up production build again hit the intermittent Windows `.next/server/app/privacy` `EPERM`, so this build is not claimed as passed |
+| Session location validation | Lint, typecheck, and 24 tests passed; production build hit the same intermittent Windows generated-output `EPERM` under `.next/types/app/(app)/dashboard`; no hosted or database operation was performed |
 
 ## Final review notes
 

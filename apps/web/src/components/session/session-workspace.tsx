@@ -11,6 +11,7 @@ import {
   type LifecycleResult
 } from "../../services/session.service";
 import type { Subject } from "../../services/subject.service";
+import type { Location } from "../../services/location.service";
 import { useLifecycleAction } from "../../hooks/use-lifecycle-action";
 import { useSessionTimer } from "../../hooks/use-session-timer";
 
@@ -19,6 +20,7 @@ type OpenSession = { session: Session; segments: Segment[] };
 type SessionWorkspaceProps = {
   initialSession: OpenSession | null;
   subjects: Subject[];
+  locations: Location[];
   timeZone: string;
 };
 
@@ -46,11 +48,12 @@ function mergeLifecycleResult(current: OpenSession | null, result: LifecycleResu
   };
 }
 
-export default function SessionWorkspace({ initialSession, subjects, timeZone }: SessionWorkspaceProps) {
+export default function SessionWorkspace({ initialSession, subjects, locations, timeZone }: SessionWorkspaceProps) {
   const client = useMemo(() => createClient(), []);
   const [openSession, setOpenSession] = useState<OpenSession | null>(initialSession);
   const [completedSession, setCompletedSession] = useState<OpenSession | null>(null);
   const [subjectId, setSubjectId] = useState(subjects.find((subject) => !subject.isArchived)?.id ?? "");
+  const [locationId, setLocationId] = useState("");
   const [topic, setTopic] = useState("");
   const [resumeTopic, setResumeTopic] = useState("");
   const [rating, setRating] = useState("");
@@ -58,7 +61,9 @@ export default function SessionWorkspace({ initialSession, subjects, timeZone }:
   const [formError, setFormError] = useState<string | null>(null);
   const action = useLifecycleAction();
   const timer = useSessionTimer(openSession?.segments ?? null);
-  const selectedSubject = subjects.find((subject) => subject.id === subjectId);
+  const activeSubjectId = openSession?.segments.find((segment) => segment.segmentType === "focus" && segment.subjectId)?.subjectId ?? subjectId;
+  const selectedSubject = subjects.find((subject) => subject.id === activeSubjectId);
+  const currentLocation = locations.find((location) => location.id === openSession?.session.locationId);
 
   async function runStart() {
     if (!subjectId) {
@@ -71,7 +76,7 @@ export default function SessionWorkspace({ initialSession, subjects, timeZone }:
         idempotencyKey,
         subjectId,
         topic: topic.trim() || null,
-        locationId: null
+        locationId: locationId || null
       }));
       if (result) setOpenSession((current) => mergeLifecycleResult(current, result));
     } catch {
@@ -149,7 +154,7 @@ export default function SessionWorkspace({ initialSession, subjects, timeZone }:
           <p className="label">{openSession ? (openSession.session.status === "active" ? "Focus in progress" : "Break in progress") : "Session workspace"}</p>
           <h2>{openSession ? (selectedSubject?.name ?? "Current session") : completedSession ? "Session complete" : "Nothing is running."}</h2>
           <p className="muted">
-            {openSession ? `Started ${formatStart(openSession.session.startedAt, timeZone)}` : completedSession ? `Ended ${formatStart(completedSession.session.endedAt ?? completedSession.session.startedAt, timeZone)}` : "Choose a subject and begin a timestamp-backed focus block."}
+            {openSession ? `Started ${formatStart(openSession.session.startedAt, timeZone)}${currentLocation ? ` at ${currentLocation.name}` : ""}.` : completedSession ? `Ended ${formatStart(completedSession.session.endedAt ?? completedSession.session.startedAt, timeZone)}` : "Choose a subject and begin a timestamp-backed focus block."}
           </p>
         </div>
         <div className="session-clock" aria-live="polite">
@@ -171,6 +176,13 @@ export default function SessionWorkspace({ initialSession, subjects, timeZone }:
             <label className="field">
               <span>Topic <em>optional</em></span>
               <input value={topic} onChange={(event) => setTopic(event.target.value)} maxLength={200} disabled={action.isPending} placeholder="What are you working on?" />
+            </label>
+            <label className="field">
+              <span>Location <em>optional</em></span>
+              <select value={locationId} onChange={(event) => setLocationId(event.target.value)} disabled={action.isPending}>
+                <option value="">No location</option>
+                {locations.filter((location) => !location.isArchived).map((location) => <option key={location.id} value={location.id}>{location.name}</option>)}
+              </select>
             </label>
           </div>
           {subjects.length === 0 ? <p className="form-hint">No subjects are available yet. <a className="text-link" href="/settings">Add a subject in Settings</a> before starting.</p> : null}
