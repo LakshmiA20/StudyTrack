@@ -27,11 +27,11 @@ export function useLifecycleAction() {
   }, []);
 
   const retry = useCallback(async () => {
-         if (!coordinatorRef.current.hasRetry) return null;
-         setPendingOperation(coordinatorRef.current.retryOperation);
-         try { return await coordinatorRef.current.retry(); }
-         finally { setPendingOperation(null); }
-  }, [run]);
+    if (!coordinatorRef.current.hasRetry) return null;
+    setPendingOperation(coordinatorRef.current.retryOperation);
+    try { return await coordinatorRef.current.retry(); }
+    finally { setPendingOperation(null); }
+  }, []);
 
   return {
     run,
@@ -39,7 +39,7 @@ export function useLifecycleAction() {
     error,
     pendingOperation,
     isPending: pendingOperation !== null,
-         hasRetry: coordinatorRef.current.hasRetry,
+    hasRetry: coordinatorRef.current.hasRetry,
     clearError: () => setError(null)
   };
 }

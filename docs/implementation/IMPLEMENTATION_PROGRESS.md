@@ -60,6 +60,8 @@ Updated: 2026-12-14
 - Added mobile navigation Escape handling, sign-out pending protection, and accessible navigation relationships.
 - Normalized application heading sizing, focus rings, control fonts, page spacing, reduced-motion behavior, and interaction transitions.
 - Replaced mixed-support flex alignment values with interoperable equivalents to remove CSS autoprefixer warnings introduced by the current stylesheet.
+- Removed the stale lifecycle retry-hook dependency; lint now completes without warnings or errors.
+- Added an accessible analytics chart summary and a direct empty-state action to start a session.
 
 ## Validation log
 
@@ -81,6 +83,9 @@ Updated: 2026-12-14
 | `pnpm lint` after product-polish foundation | Passed with existing `next lint` deprecation and hook warning |
 | `pnpm test` after product-polish foundation | Passed: shared 11 tests; validation has no test files and exits successfully |
 | `pnpm build` after product-polish foundation | Passed; existing hook warning remains; flex alignment warnings addressed |
+| `pnpm lint` after lifecycle/analytics polish | Passed with no ESLint warnings or errors; Next deprecation notice remains |
+| `pnpm typecheck` after lifecycle/analytics polish | Passed |
+| `pnpm test` after lifecycle/analytics polish | Passed: shared 11 tests; validation has no test files and exits successfully |
 | Landing interaction check | Passed: feature anchor, mobile menu, login and protected-route links expose valid destinations |
 
 ## Final review notes
