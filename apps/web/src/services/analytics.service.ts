@@ -1,7 +1,7 @@
 import { calendarDates, calendarRangeBounds, focusSecondsWithinBounds, localDateKey } from "@studytrack/shared";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Subject } from "./subject.service";
-import { aggregateSegmentSeconds } from "./analytics-calculations";
+import { aggregateRatingTrend, aggregateSegmentSeconds } from "./analytics-calculations";
 import { analyticsRangeBounds, type AnalyticsRange } from "./analytics-range";
 
 export type AnalyticsPoint = { date: string; focusMinutes: number; breakMinutes: number; sessionCount: number };
@@ -11,7 +11,7 @@ export type AnalyticsResponse = {
   goal: { goalMinutes: number; focusedMinutes: number; progressRatio: number; includesLiveFocus: boolean };
   bySubject: { subjectId: string; subjectName: string; focusMinutes: number }[];
   byLocation: { locationId: string | null; locationName: string | null; focusMinutes: number }[];
-  ratings: { distribution: { rating: number; count: number }[]; average: number | null };
+  ratings: { distribution: { rating: number; count: number }[]; average: number | null; trend: { date: string; count: number; average: number | null }[] };
   daily: AnalyticsPoint[];
 };
 
@@ -80,7 +80,7 @@ export async function getAnalytics(client: SupabaseClient, timeZone: string, dai
     goal: { goalMinutes: dailyGoalMinutes, focusedMinutes: minutes(goalFocusSeconds), progressRatio: isSingleLocalDay && dailyGoalMinutes ? Math.min(1, goalFocusSeconds / 60 / dailyGoalMinutes) : 0, includesLiveFocus: isSingleLocalDay && liveFocusSeconds > 0 },
     bySubject: [...subjectTotals.entries()].map(([subjectId, seconds]) => ({ subjectId, subjectName: subjects.get(subjectId) ?? "Unknown subject", focusMinutes: minutes(seconds) })).sort((a, b) => b.focusMinutes - a.focusMinutes),
     byLocation: [...locationTotals.entries()].map(([locationId, seconds]) => ({ locationId, locationName: locationId ? locations.get(locationId) ?? null : null, focusMinutes: minutes(seconds) })).sort((a, b) => b.focusMinutes - a.focusMinutes),
-    ratings: { distribution, average: ratings.length ? Math.round((ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length) * 10) / 10 : null },
+    ratings: { distribution, average: ratings.length ? Math.round((ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length) * 10) / 10 : null, trend: aggregateRatingTrend(closedFocus, calendarDates(bounds.startDate, bounds.endDate), timeZone) },
     daily
   };
 }

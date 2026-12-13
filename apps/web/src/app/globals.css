@@ -246,6 +246,10 @@ h2 { font-size: clamp(1.35rem, 2vw, 1.8rem); line-height: 1.1; margin-bottom: .6
 .distribution-row:last-child { border-bottom: 0; }
 .rating-average { margin: 0; color: var(--accent-deep); font-size: 2.5rem; font-weight: 700; }
 .rating-average small { margin-left: .4rem; color: var(--muted); font-size: .9rem; font-weight: 400; }
+.rating-trend { display: flex; align-items: flex-end; gap: .45rem; min-height: 70px; padding-top: .8rem; border-top: 1px solid var(--line); }
+.rating-trend span { display: grid; flex: 1; gap: .25rem; justify-items: center; height: 58px; align-items: end; }
+.rating-trend i { display: block; width: 100%; min-height: 3px; background: var(--accent-wash); border: 1px solid var(--ink); }
+.rating-trend small { color: var(--muted); font-size: .6rem; }
 
 /* Neo-brutalist calendar and dense workspace treatments. */
 .calendar-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr) 260px; gap: 16px; align-items: flex-start; }
