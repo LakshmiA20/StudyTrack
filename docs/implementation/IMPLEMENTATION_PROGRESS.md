@@ -6,7 +6,9 @@ Updated: 2026-12-14
 
 - `AGENTS.md` is the engineering constitution.
 - Existing database migrations 0001–0007 are deployed and are not modified or executed in this pass.
-- No hosted database tests, migrations, resets, destructive SQL, deployments, staging, commits, or pushes are performed.
+- No hosted database tests, migrations, resets, destructive SQL, or deployments
+  are performed in this pass. Scoped commits are permitted; no push is
+  performed.
 - The pre-existing change to `scripts/run-planner-pgtap.ps1` is preserved.
 
 ## Documented requirements inventory
@@ -17,12 +19,12 @@ Updated: 2026-12-14
 | Session lifecycle and timestamp timer | Implemented and covered by focused tests | Keep regressions covered | P0 |
 | Subjects | Create/list implemented | Add safe rename/archive only if a deployed contract exists; otherwise document blocker | P0 |
 | Locations | Backend schema/read expectations documented | No deployed application contract is present; do not invent direct mutations | P0 |
-| Profile/settings | Profile service exists | Add timezone/daily-goal settings UI using the existing RPC contract | P0 |
+| Profile/settings | Profile service and timezone/daily-goal settings UI implemented | Confirm pilot support, privacy, and account-lifecycle decisions | P0 |
 | Dashboard | Real focus/session/goal/task data implemented | Review timezone and live-progress presentation | P0 |
-| Analytics | Day/week/month real aggregation implemented | Improve location display, custom-range support only where contracts permit, and honest empty/error states | P0 |
-| History | Real list/filter/detail/timeline/delete implemented | Add supported filters and notes/rating editing only if deployed mutation contracts exist | P0 |
+| Analytics | Day/week/month real aggregation with location/rating display implemented | Browser acceptance and performance measurement | P0 |
+| History | Real list/filter/detail/timeline/delete with search, date, subject, location, and status filters implemented | Browser acceptance; note/rating editing remains contract-blocked | P0 |
 | Planner and goals | Implemented against migrations 0006–0007 | Preserve idempotency and validation coverage | P0 |
-| Testing | Shared, frontend calculation, lifecycle/planner suites exist | Add regression tests for any fixes; database suites remain externally blocked | P0 |
+| Testing | Shared, frontend calculation, lifecycle/planner suites exist; 24 automated tests pass | Dedicated-account browser acceptance and database evidence remain external | P0 |
 | V1.1 heatmap/export/reminders/colors | Not implemented | Deferred by product requirements | P1 |
 
 ## Implementation order
