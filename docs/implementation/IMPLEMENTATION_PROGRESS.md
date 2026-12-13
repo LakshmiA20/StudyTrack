@@ -62,6 +62,7 @@ Updated: 2026-12-14
 - Replaced mixed-support flex alignment values with interoperable equivalents to remove CSS autoprefixer warnings introduced by the current stylesheet.
 - Removed the stale lifecycle retry-hook dependency; lint now completes without warnings or errors.
 - Added an accessible analytics chart summary and a direct empty-state action to start a session.
+- Added the web package Vitest script so root `pnpm test` executes frontend regression tests instead of skipping the web workspace.
 
 ## Validation log
 
@@ -86,6 +87,7 @@ Updated: 2026-12-14
 | `pnpm lint` after lifecycle/analytics polish | Passed with no ESLint warnings or errors; Next deprecation notice remains |
 | `pnpm typecheck` after lifecycle/analytics polish | Passed |
 | `pnpm test` after lifecycle/analytics polish | Passed: shared 11 tests; validation has no test files and exits successfully |
+| `pnpm test` after web test-script wiring | Passed: shared 11 tests plus web 13 tests across 5 files |
 | Landing interaction check | Passed: feature anchor, mobile menu, login and protected-route links expose valid destinations |
 
 ## Final review notes
