@@ -47,6 +47,7 @@ Updated: 2026-12-14
 
 - No deployed location-management RPCs were found in migrations 0001–0007; location mutation UI must remain deferred unless an approved migration/contract is supplied.
 - History note/rating mutation RPCs must be confirmed before implementing edit controls; direct lifecycle-table mutation is prohibited.
+- Local browser automation could not reach the dev server even when Next was bound to `0.0.0.0`; terminal/browser runtime validation remains a manual or CI-hosted step.
 - pgTAP, hosted integration, migrations, and resets require explicit authorization and are not run here.
 - No calendar-event schema/RPC exists in migrations 0001–0007. The calendar therefore derives assignment deadlines from `study_tasks`; create/edit/delete/recurrence/personal-event persistence remains blocked until an approved backend contract exists.
 - Study-session scheduling and planned-vs-actual calendar analytics are not claimed because the current lifecycle schema records actual sessions, not scheduled events.
