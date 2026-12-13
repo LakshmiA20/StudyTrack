@@ -1,8 +1,9 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   transpilePackages: ["@studytrack/shared", "@studytrack/validation"],
-  experimental: { cpus: 1 }
+  outputFileTracingRoot: path.join(__dirname, "../../")
 };
 
 export default nextConfig;

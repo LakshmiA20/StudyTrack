@@ -20,7 +20,10 @@ export async function middleware(request: NextRequest) {
 
   const { data: { user } } = await supabase.auth.getUser();
   const protectedPath = request.nextUrl.pathname.startsWith("/dashboard") ||
+    request.nextUrl.pathname.startsWith("/calendar") ||
     request.nextUrl.pathname.startsWith("/session") ||
+    request.nextUrl.pathname.startsWith("/planner") ||
+    request.nextUrl.pathname.startsWith("/goals") ||
     request.nextUrl.pathname.startsWith("/history") ||
     request.nextUrl.pathname.startsWith("/analytics") ||
     request.nextUrl.pathname.startsWith("/settings");
@@ -32,6 +35,6 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/session/:path*", "/history/:path*", "/analytics/:path*", "/settings/:path*", "/auth/callback"]
+  matcher: ["/dashboard/:path*", "/calendar/:path*", "/session/:path*", "/planner/:path*", "/goals/:path*", "/history/:path*", "/analytics/:path*", "/settings/:path*", "/auth/callback"]
 };
 

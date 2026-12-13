@@ -1,13 +1,30 @@
+import Link from "next/link";
+
+const features = [
+  { className: "landing-feature-yellow", number: "01", title: "Study Planner", text: "Organize your study sessions and build consistent learning habits.", href: "/planner" },
+  { className: "landing-feature-blue", number: "02", title: "Calendar", text: "Keep deadlines and planned study work visible in one place.", href: "/calendar" },
+  { className: "landing-feature-coral", number: "03", title: "Progress Tracking", text: "Understand your study patterns from the time you actually record.", href: "/analytics" }
+];
+
 export default function HomePage() {
-  return (
-    <main className="shell">
-      <p className="eyebrow">StudyTrack</p>
-      <h1>Study with clarity.</h1>
-      <p className="lede">
-        Track focus blocks, breaks, and patterns without pretending a timer proves attention.
-      </p>
-      <a className="button" href="/dashboard">Open dashboard</a>
-    </main>
-  );
+  return <main className="landing-page">
+    <nav className="landing-nav" aria-label="Main navigation"><Link className="landing-brand" href="/"><span className="landing-brand-mark">S</span><span>StudyTrack</span></Link><div className="landing-nav-links"><a href="#features">Features</a><a href="#how-it-works">How it works</a><Link href="/calendar">Calendar</Link></div><div className="landing-nav-actions"><Link className="landing-login" href="/login">Log in</Link><Link className="landing-nav-cta" href="/login">Start free <span aria-hidden="true">→</span></Link></div><details className="landing-mobile-menu"><summary aria-label="Open navigation">Menu</summary><div><a href="#features">Features</a><a href="#how-it-works">How it works</a><Link href="/calendar">Calendar</Link><Link href="/login">Log in</Link><Link className="landing-nav-cta" href="/login">Start free →</Link></div></details></nav>
+
+    <section className="landing-hero"><div className="landing-hero-copy"><p className="landing-kicker">Your study workspace</p><h1>Your studies,<br /><span>under control.</span></h1><p className="landing-lede">Plan your study sessions, organize subjects, manage deadlines and track your progress — all in one place.</p><div className="landing-hero-actions"><Link className="landing-button landing-button-yellow" href="/login">Start free <span aria-hidden="true">→</span></Link><a className="landing-button landing-button-light" href="#features">Explore features</a></div><div className="landing-trust"><span>Plan your studies.</span><span>Stay consistent.</span><span>Track your progress.</span></div></div><ProductPreview /></section>
+
+    <section className="landing-feature-row" id="features" aria-label="StudyTrack features">{features.map((feature) => <Link className={`landing-feature ${feature.className}`} href={feature.href} key={feature.title}><span className="landing-feature-number">{feature.number}</span><div><h2>{feature.title}</h2><p>{feature.text}</p></div><span className="landing-arrow" aria-hidden="true">↗</span></Link>)}</section>
+
+    <section className="landing-showcase"><div className="landing-section-intro"><p className="landing-kicker">Built for the full study loop</p><h2>Everything you need<br />to stay on track.</h2><p>One focused workspace for planning, studying and learning from your own rhythm.</p></div><div className="landing-dashboard-preview"><div className="preview-sidebar"><strong>StudyTrack</strong><span className="preview-active">Dashboard</span><span>Calendar</span><span>Planner</span><span>Analytics</span></div><div className="preview-dashboard"><div className="preview-topline"><div><small>GOOD MORNING</small><h3>Make today count.</h3></div><span className="preview-avatar">S</span></div><div className="preview-stat-row"><div className="preview-stat preview-mint"><small>TODAY</small><strong>—</strong><span>focus minutes</span></div><div className="preview-stat preview-lavender"><small>DAILY GOAL</small><strong>—</strong><span>progress</span></div><div className="preview-stat preview-sky"><small>SESSIONS</small><strong>—</strong><span>this week</span></div></div><div className="preview-lower"><div className="preview-chart"><small>WEEKLY RHYTHM</small><div className="preview-bars"><i /><i /><i /><i /><i /><i /><i /></div><div className="preview-days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div></div><div className="preview-tasks"><small>UPCOMING TASKS</small><p>Tasks and deadlines appear here.</p><Link href="/planner">Open planner →</Link></div></div></div></div></section>
+
+    <section className="landing-steps" id="how-it-works"><div className="landing-section-intro"><p className="landing-kicker">How it works</p><h2>A simpler way<br />to make progress.</h2></div><div className="landing-step-list"><article><strong>01</strong><div><h3>Plan your learning.</h3><p>Turn subjects and deadlines into a clear next step.</p></div></article><article><strong>02</strong><div><h3>Stay organized.</h3><p>Keep tasks, sessions and your calendar close together.</p></div></article><article><strong>03</strong><div><h3>Track your progress.</h3><p>Use recorded focus time to understand your study rhythm.</p></div></article></div></section>
+
+    <section className="landing-calendar-showcase"><div><p className="landing-kicker">Plan with context</p><h2>Your entire study schedule.<br /><span>One calendar.</span></h2><p>Planner deadlines become visible alongside your study rhythm, so the next important thing is never far away.</p><Link className="landing-text-link" href="/calendar">Explore the calendar →</Link></div><div className="landing-calendar-card"><div className="landing-calendar-head"><strong>December 2026</strong><span>StudyTrack preview</span></div><div className="landing-calendar-week">{["M", "T", "W", "T", "F", "S", "S"].map((day, index) => <span key={`${day}-${index}`}>{day}</span>)}</div><div className="landing-calendar-grid">{Array.from({ length: 35 }, (_, index) => <span className={index === 16 ? "landing-calendar-today" : index === 19 ? "landing-calendar-event" : ""} key={index}>{(index + 30) % 31 + 1}</span>)}</div><p className="landing-calendar-note"><i /> Assignment deadlines are derived from planner tasks.</p></div></section>
+
+    <section className="landing-final-cta"><div><p className="landing-kicker">Start with one clear step</p><h2>Ready to take control<br />of your studies?</h2><p>Build a smarter, more consistent study routine with StudyTrack.</p></div><Link className="landing-button landing-button-dark" href="/login">Get started for free <span aria-hidden="true">→</span></Link></section>
+    <footer className="landing-footer"><Link className="landing-brand" href="/"><span className="landing-brand-mark">S</span><span>StudyTrack</span></Link><span>Study with clarity.</span><Link href="/login">Sign in →</Link></footer>
+  </main>;
 }
 
+function ProductPreview() {
+  return <div className="landing-product-frame" aria-label="StudyTrack product preview"><div className="landing-window-bar"><span /><span /><span /><small>studytrack / dashboard</small></div><div className="landing-product-body"><aside><strong>S</strong><i className="preview-nav-active" /><i /><i /><i /><i /></aside><div className="landing-product-content"><div className="preview-product-top"><div><small>YOUR WORKSPACE</small><h2>Make today count.</h2></div><b>Preview</b></div><div className="landing-product-metrics"><div><small>FOCUS TIME</small><strong>—</strong><span>recorded today</span></div><div><small>DAILY GOAL</small><strong>—</strong><span>set your target</span></div></div><div className="landing-product-chart"><small>WEEKLY FOCUS</small><div className="landing-product-bars"><i /><i /><i /><i /><i /><i /><i /></div></div><div className="landing-product-bottom"><div><small>UPCOMING</small><p>Planner tasks and deadlines</p></div><div><small>SUBJECTS</small><p>Your study subjects</p></div></div></div></div></div>;
+}

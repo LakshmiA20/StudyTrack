@@ -1,0 +1,90 @@
+# StudyTrack Implementation Progress
+
+Updated: 2026-12-14
+
+## Working constraints
+
+- `AGENTS.md` is the engineering constitution.
+- Existing database migrations 0001–0007 are deployed and are not modified or executed in this pass.
+- No hosted database tests, migrations, resets, destructive SQL, deployments, staging, commits, or pushes are performed.
+- The pre-existing change to `scripts/run-planner-pgtap.ps1` is preserved.
+
+## Documented requirements inventory
+
+| Area | Current status | Remaining work | Priority |
+|---|---|---|---|
+| Authentication and protected routes | Implemented | Verify error/empty states while changing adjacent UI | P0 |
+| Session lifecycle and timestamp timer | Implemented and covered by focused tests | Keep regressions covered | P0 |
+| Subjects | Create/list implemented | Add safe rename/archive only if a deployed contract exists; otherwise document blocker | P0 |
+| Locations | Backend schema/read expectations documented | No deployed application contract is present; do not invent direct mutations | P0 |
+| Profile/settings | Profile service exists | Add timezone/daily-goal settings UI using the existing RPC contract | P0 |
+| Dashboard | Real focus/session/goal/task data implemented | Review timezone and live-progress presentation | P0 |
+| Analytics | Day/week/month real aggregation implemented | Improve location display, custom-range support only where contracts permit, and honest empty/error states | P0 |
+| History | Real list/filter/detail/timeline/delete implemented | Add supported filters and notes/rating editing only if deployed mutation contracts exist | P0 |
+| Planner and goals | Implemented against migrations 0006–0007 | Preserve idempotency and validation coverage | P0 |
+| Testing | Shared, frontend calculation, lifecycle/planner suites exist | Add regression tests for any fixes; database suites remain externally blocked | P0 |
+| V1.1 heatmap/export/reminders/colors | Not implemented | Deferred by product requirements | P1 |
+
+## Implementation order
+
+1. Confirm deployed RPC/read contracts and preserve current ownership boundaries.
+2. Complete settings/profile and subject management using existing services/contracts.
+3. Improve analytics and history UI only with data already exposed by the schema and services.
+4. Add regression tests for timezone boundaries, filters, timer recovery, and planner interactions.
+5. Run non-database typecheck, lint, unit tests, and production build; review the complete diff.
+
+## Completed during this autonomous pass
+
+- Initial repository/specification audit completed.
+- This roadmap and blocker register created.
+- Added a protected settings profile form for display name, supported-IANA timezone input, and daily goal minutes. It uses the existing `update_profile` RPC and refreshes server-rendered data after success.
+- Added an analytics location breakdown using the existing `byLocation` service result; no new data source or mutation path was introduced.
+- Added authenticated history location filtering and topic/notes search, plus a read-only location service for active location options.
+- Added a dedicated `/calendar` route with month, week, and day agenda views for real planner deadlines, subject filtering, search, date navigation, selected-day agenda, responsive layouts, and a dashboard deadline preview.
+- Added calendar date-grid unit coverage and neo-brutalist design tokens/components using CSS rather than introducing a heavy 3D dependency.
+
+## Blockers and external dependencies
+
+- No deployed location-management RPCs were found in migrations 0001–0007; location mutation UI must remain deferred unless an approved migration/contract is supplied.
+- History note/rating mutation RPCs must be confirmed before implementing edit controls; direct lifecycle-table mutation is prohibited.
+- pgTAP, hosted integration, migrations, and resets require explicit authorization and are not run here.
+- No calendar-event schema/RPC exists in migrations 0001–0007. The calendar therefore derives assignment deadlines from `study_tasks`; create/edit/delete/recurrence/personal-event persistence remains blocked until an approved backend contract exists.
+- Study-session scheduling and planned-vs-actual calendar analytics are not claimed because the current lifecycle schema records actual sessions, not scheduled events.
+- Fixed middleware coverage for `/calendar`, `/planner`, and `/goals`; unauthenticated requests now redirect before protected Supabase reads.
+- Diagnosed the unstyled local page as a dev-server/production-build `.next` collision. Restarting `next dev` after validation regenerated and served the stylesheet correctly.
+- Replaced the public landing placeholder with a responsive SLAB-inspired product page: horizontal navigation, product-focused hero preview, colorful feature blocks, dashboard preview, workflow steps, calendar showcase, final CTA, and mobile details navigation.
+- Normalized the application font stack to a system sans-serif hierarchy with antialiasing and prevented horizontal overflow.
+- Removed the Next development CPU throttle and configured `outputFileTracingRoot` to avoid scanning the wrong workspace lockfile, reducing avoidable Next startup/build overhead.
+- Added the product polish and market-readiness implementation plans.
+- Added a protected route loading skeleton and shared retry feedback state across dashboard, calendar, goals, planner, session, analytics, history, and settings.
+- Added mobile navigation Escape handling, sign-out pending protection, and accessible navigation relationships.
+- Normalized application heading sizing, focus rings, control fonts, page spacing, reduced-motion behavior, and interaction transitions.
+- Replaced mixed-support flex alignment values with interoperable equivalents to remove CSS autoprefixer warnings introduced by the current stylesheet.
+
+## Validation log
+
+| Command/check | Result |
+|---|---|
+| Repository and contract inspection | Completed |
+| Database operations | Not run by policy |
+| `pnpm typecheck` | Passed |
+| `pnpm test` | Passed: shared 11 tests; validation has no test files and exits successfully |
+| `pnpm lint` | Passed with existing warnings: deprecated `next lint`, inferred workspace root, and pre-existing `use-lifecycle-action.ts` hook warning |
+| `pnpm build` | Passed with existing workspace-root and CSS autoprefixer warnings |
+| `git diff --check` | Passed; Git only reported line-ending normalization warnings |
+| `pnpm exec vitest run apps/web/src/components/calendar/calendar-calculations.test.ts` | Passed: 2 tests |
+| Local route smoke test | Passed: `/` and `/login` return 200; all protected routes return 307 to login |
+| Local stylesheet check | Passed: page CSS endpoint returns 200 with 25,847 bytes |
+| Landing page browser check | Passed: hero, product preview, navigation, CTA and color system render locally |
+| `pnpm build` after landing redesign | Passed; existing workspace-root, hook, and CSS autoprefixer warnings remain |
+| `pnpm typecheck` after product-polish foundation | Passed |
+| `pnpm lint` after product-polish foundation | Passed with existing `next lint` deprecation and hook warning |
+| `pnpm test` after product-polish foundation | Passed: shared 11 tests; validation has no test files and exits successfully |
+| `pnpm build` after product-polish foundation | Passed; existing hook warning remains; flex alignment warnings addressed |
+| Landing interaction check | Passed: feature anchor, mobile menu, login and protected-route links expose valid destinations |
+
+## Final review notes
+
+- No service-role credentials or direct lifecycle-table mutations were added.
+- Settings writes still flow through `update_profile`; history and analytics additions are read-only Supabase queries protected by existing RLS.
+- The existing `scripts/run-planner-pgtap.ps1` modification remains untouched.

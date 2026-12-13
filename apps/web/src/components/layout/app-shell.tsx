@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { createClient } from "../../lib/supabase/browser";
 import { signOut as signOutUser } from "../../services/auth.service";
 
 const navigation = [
   { href: "/dashboard", label: "Dashboard" },
+  { href: "/calendar", label: "Calendar" },
   { href: "/session", label: "Session" },
   { href: "/planner", label: "Planner" },
   { href: "/goals", label: "Goals" },
@@ -24,10 +25,28 @@ type AppShellProps = {
 export default function AppShell({ email, children }: AppShellProps) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setMenuOpen(false);
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
 
   async function signOut() {
-    await signOutUser(createClient());
-    window.location.assign("/login");
+    if (signingOut) return;
+    setSigningOut(true);
+    try {
+      await signOutUser(createClient());
+      window.location.assign("/login");
+    } catch {
+      setSigningOut(false);
+    }
   }
 
   return (
@@ -41,7 +60,7 @@ export default function AppShell({ email, children }: AppShellProps) {
           </div>
         </div>
 
-        <nav className="side-nav" aria-label="Application">
+        <nav id="app-navigation" className="side-nav" aria-label="Application">
           <p className="nav-label">Workspace</p>
           {navigation.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -65,7 +84,9 @@ export default function AppShell({ email, children }: AppShellProps) {
             <span className="avatar" aria-hidden="true">{email.slice(0, 1).toUpperCase()}</span>
             <span className="profile-email" title={email}>{email}</span>
           </div>
-          <button className="quiet-button" type="button" onClick={signOut}>Sign out</button>
+          <button className="quiet-button" type="button" onClick={signOut} disabled={signingOut}>
+            {signingOut ? "Signing out…" : "Sign out"}
+          </button>
         </div>
       </aside>
 
@@ -73,7 +94,7 @@ export default function AppShell({ email, children }: AppShellProps) {
 
       <div className="app-content">
         <header className="mobile-header">
-          <button className="menu-button" type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
+          <button className="menu-button" type="button" aria-expanded={menuOpen} aria-controls="app-navigation" onClick={() => setMenuOpen((open) => !open)}>
             <span aria-hidden="true">☰</span>
             <span className="sr-only">Toggle navigation</span>
           </button>
