@@ -80,6 +80,8 @@ Updated: 2026-12-14
   triage, known limitations, and release evidence.
 - Added a polite live status announcement for session state changes and a
   visible sign-out recovery message when authentication sign-out fails.
+- Added an explicit History reset link whenever filters are active and ensured
+  its retry action is a non-submitting button.
 
 ## Validation log
 
@@ -121,6 +123,7 @@ Updated: 2026-12-14
 | Landing interaction check | Passed: feature anchor, mobile menu, login and protected-route links expose valid destinations |
 | Privacy overview and pilot-operations validation | Passed: lint, typecheck, 24 tests, and production build; build generated 15 routes including `/privacy` after one transient Windows `.next` EPERM retry |
 | Accessibility recovery validation | Lint, typecheck, and 24 tests passed; production build was retried three times and remained blocked by intermittent Windows `EPERM` errors creating generated `.next` route directories; direct `.next` create/remove permissions probe passed |
+| History filter reset validation | Passed: lint, typecheck, and 24 tests; active filters now expose a direct `/history` reset link |
 
 ## Final review notes
 
