@@ -66,6 +66,7 @@ Updated: 2026-12-14
 - Added duplicate-submit protection and pending-state feedback to sign-in.
 - Added root not-found and unexpected-error recovery pages.
 - Added per-task planner action locking so repeated status/delete clicks cannot race while a request is pending.
+- Removed a planner metadata encoding artifact so task separators render cleanly across browsers.
 
 ## Validation log
 
@@ -95,6 +96,7 @@ Updated: 2026-12-14
 | Current `pnpm build` | Passed with Next webpack cache informational warnings; 14 routes generated |
 | Current full validation after auth/error-state polish | Passed: lint, typecheck, 24 tests, and production build |
 | Planner action-lock regression validation | Passed: lint, typecheck, 24 tests |
+| Planner text rendering regression validation | Passed: no mojibake markers remain in `apps/web/src`; lint, typecheck, and 24 tests pass |
 | Current production build after planner action locking | Passed on retry with `NEXT_PRIVATE_BUILD_WORKER=1`; first attempt hit an intermittent Windows `.next` EPERM while creating generated output |
 | Landing interaction check | Passed: feature anchor, mobile menu, login and protected-route links expose valid destinations |
 
