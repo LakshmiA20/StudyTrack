@@ -1,13 +1,19 @@
 import path from "node:path";
+import { PHASE_PRODUCTION_BUILD } from "next/constants";
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
+const nextConfig = (phase: string): NextConfig => ({
   transpilePackages: ["@studytrack/shared", "@studytrack/validation"],
   outputFileTracingRoot: path.join(__dirname, "../../"),
+  distDir: phase === PHASE_PRODUCTION_BUILD ? ".next-build" : ".next",
   experimental: {
     cpus: 1
+  },
+  webpack: (config) => {
+    config.parallelism = 1;
+    return config;
   }
-};
+});
 
 export default nextConfig;
 

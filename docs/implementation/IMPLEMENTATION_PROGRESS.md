@@ -107,6 +107,8 @@ Updated: 2026-12-14
   segments, with empty-day handling and pure unit coverage.
 - Replaced the rating-trend chart&apos;s unsupported flex alignment with
   `flex-end` after build warning review.
+- Isolated production Next output in `.next-build` while preserving `.next`
+  for development, preventing dev/build generated-file contention.
 - Added keyboard focus entry and return behavior for the protected mobile
   navigation, with a dynamic accessible toggle label.
 - Added the documented sign-up flow to the existing authentication form,
@@ -166,6 +168,7 @@ Updated: 2026-12-14
 | Auth callback recovery validation | Passed: lint, typecheck, 15 web tests, and production build generated all 15 routes; callback failures use a fixed login recovery message |
 | Analytics goal-scope validation | Lint, typecheck, and 15 web tests passed; production build hit the intermittent Windows `.next/types/app/privacy` `EPERM`, so this build is not claimed as passed |
 | Focus-rating trend validation | Lint, typecheck, and 16 web tests passed; a full 15-route build passed before the one-line CSS warning fix, while the clean post-fix rerun hit the intermittent Windows `.next/server/app/privacy` `EPERM`; no final build pass is claimed |
+| Isolated production build validation | Passed: webpack parallelism set to 1 and production output isolated to `.next-build`; all 15 routes generated successfully, with only existing webpack cache informational warnings |
 
 ## Final review notes
 
