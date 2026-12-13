@@ -71,6 +71,7 @@ Updated: 2026-12-14
 - Added the missing Goals history panel and responsive row styles so historical targets use the same visual system as other data panels.
 - Added richer application metadata and mobile viewport configuration.
 - Added a private-pilot readiness checklist covering privacy, support, browser acceptance, accessibility, and release evidence.
+- Added explicit pending feedback to history deletion/retry controls without changing secured lifecycle behavior.
 
 ## Validation log
 
@@ -104,6 +105,7 @@ Updated: 2026-12-14
 | Current production build after planner text cleanup | Passed; 14 routes generated with only webpack cache informational warnings |
 | Goals history styling regression validation | Passed: lint, typecheck, and 24 tests |
 | Pilot-readiness metadata/checklist validation | Passed: lint, typecheck, 24 tests, and production build with 14 routes |
+| History action feedback validation | Passed: lint, typecheck, and 24 tests |
 | Current production build after planner action locking | Passed on retry with `NEXT_PRIVATE_BUILD_WORKER=1`; first attempt hit an intermittent Windows `.next` EPERM while creating generated output |
 | Landing interaction check | Passed: feature anchor, mobile menu, login and protected-route links expose valid destinations |
 
