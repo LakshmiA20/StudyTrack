@@ -94,6 +94,11 @@ Updated: 2026-12-14
 - Added bounded custom analytics date ranges with profile-timezone boundaries,
   a clearable range form, and focused validation for invalid and local-date
   boundary cases.
+- Added real weekly rhythm and subject-distribution panels to the Dashboard
+  using its existing weekly analytics result, without adding duplicate reads or
+  fabricated metrics.
+- Replaced the rhythm chart&apos;s unsupported flex alignment values with
+  interoperable `flex-end` values after build warning review.
 - Added keyboard focus entry and return behavior for the protected mobile
   navigation, with a dynamic accessible toggle label.
 - Added the documented sign-up flow to the existing authentication form,
@@ -149,6 +154,7 @@ Updated: 2026-12-14
 | Planner and Calendar subject-color validation | Lint, typecheck, and 24 tests passed; the follow-up production build again hit the intermittent Windows `.next/server/app/privacy` `EPERM`, so this build is not claimed as passed |
 | Session location validation | Lint, typecheck, and 24 tests passed; production build hit the same intermittent Windows generated-output `EPERM` under `.next/types/app/(app)/dashboard`; no hosted or database operation was performed |
 | Custom analytics range validation | Lint, typecheck, and 15 web tests passed; production build hit the recurring Windows `.next/server/app/login` `EPERM`, so this build is not claimed as passed |
+| Dashboard rhythm validation | Passed: lint, typecheck, 15 web tests, and production build generated all 15 routes; corrected two CSS autoprefixer warnings from the new rhythm bars |
 
 ## Final review notes
 
