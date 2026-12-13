@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createClient } from "../../lib/supabase/browser";
 import { signOut as signOutUser } from "../../services/auth.service";
 
@@ -27,6 +27,21 @@ export default function AppShell({ email, children }: AppShellProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const [signOutError, setSignOutError] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const navigationRef = useRef<HTMLElement>(null);
+  const hasMountedRef = useRef(false);
+
+  useEffect(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+    if (menuOpen) {
+      navigationRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
+    } else {
+      menuButtonRef.current?.focus();
+    }
+  }, [menuOpen]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -63,7 +78,7 @@ export default function AppShell({ email, children }: AppShellProps) {
           </div>
         </div>
 
-        <nav id="app-navigation" className="side-nav" aria-label="Application">
+        <nav id="app-navigation" ref={navigationRef} className="side-nav" aria-label="Application">
           <p className="nav-label">Workspace</p>
           {navigation.map((item) => {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -98,7 +113,7 @@ export default function AppShell({ email, children }: AppShellProps) {
 
       <div className="app-content">
         <header className="mobile-header">
-          <button className="menu-button" type="button" aria-expanded={menuOpen} aria-controls="app-navigation" onClick={() => setMenuOpen((open) => !open)}>
+          <button ref={menuButtonRef} className="menu-button" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="app-navigation" onClick={() => setMenuOpen((open) => !open)}>
             <span aria-hidden="true">☰</span>
             <span className="sr-only">Toggle navigation</span>
           </button>

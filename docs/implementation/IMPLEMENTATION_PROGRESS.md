@@ -86,6 +86,8 @@ Updated: 2026-12-14
   its retry action is a non-submitting button.
 - Added one-click reset controls for active Planner and Calendar filters so
   empty filtered states are recoverable without manual field-by-field changes.
+- Added keyboard focus entry and return behavior for the protected mobile
+  navigation, with a dynamic accessible toggle label.
 
 ## Validation log
 
@@ -129,6 +131,7 @@ Updated: 2026-12-14
 | Accessibility recovery validation | Lint, typecheck, and 24 tests passed; production build was retried three times and remained blocked by intermittent Windows `EPERM` errors creating generated `.next` route directories; direct `.next` create/remove permissions probe passed |
 | History filter reset validation | Passed: lint, typecheck, and 24 tests; active filters now expose a direct `/history` reset link |
 | Planner and Calendar filter reset validation | Passed: lint, typecheck, and 24 tests; active client-side filters expose one-click reset controls |
+| Mobile navigation focus validation | Passed: lint, typecheck, and 24 tests; browser viewport confirmation remains blocked by the local browser environment |
 
 ## Final review notes
 
