@@ -82,6 +82,8 @@ Updated: 2026-12-14
   visible sign-out recovery message when authentication sign-out fails.
 - Added an explicit History reset link whenever filters are active and ensured
   its retry action is a non-submitting button.
+- Added one-click reset controls for active Planner and Calendar filters so
+  empty filtered states are recoverable without manual field-by-field changes.
 
 ## Validation log
 
@@ -124,6 +126,7 @@ Updated: 2026-12-14
 | Privacy overview and pilot-operations validation | Passed: lint, typecheck, 24 tests, and production build; build generated 15 routes including `/privacy` after one transient Windows `.next` EPERM retry |
 | Accessibility recovery validation | Lint, typecheck, and 24 tests passed; production build was retried three times and remained blocked by intermittent Windows `EPERM` errors creating generated `.next` route directories; direct `.next` create/remove permissions probe passed |
 | History filter reset validation | Passed: lint, typecheck, and 24 tests; active filters now expose a direct `/history` reset link |
+| Planner and Calendar filter reset validation | Passed: lint, typecheck, and 24 tests; active client-side filters expose one-click reset controls |
 
 ## Final review notes
 
