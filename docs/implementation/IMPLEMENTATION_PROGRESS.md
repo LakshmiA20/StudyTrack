@@ -182,3 +182,89 @@ Updated: 2026-12-14
 - No service-role credentials or direct lifecycle-table mutations were added.
 - Settings writes still flow through `update_profile`; history and analytics additions are read-only Supabase queries protected by existing RLS.
 - The existing `scripts/run-planner-pgtap.ps1` modification remains untouched.
+
+## Market-readiness acceptance pass — 2026-12-15
+
+### Repository baseline
+
+- Branch: `main`
+- Working tree: pre-existing modification to `scripts/run-planner-pgtap.ps1`;
+  untracked `a.exe` preserved.
+- Remote: `origin` is `https://github.com/LakshmiA20/StudyTrack.git`.
+- The remote was not fetched or synchronized in this pass.
+- No migration, hosted database test, reset, deployment, staging, commit, or push
+  was performed.
+
+### Browser and performance evidence
+
+- The local Next development server was started successfully on port 3000.
+- Public `/`, `/login`, and `/privacy` routes returned 200.
+- `/dashboard`, `/analytics`, `/history`, `/planner`, `/calendar`, `/goals`,
+  `/settings`, and `/session` returned 200 at the HTTP layer and redirected to
+  `/login` in the browser when unauthenticated.
+- Browser console errors: none observed on the public-route pass.
+- Failed application requests: none observed on the public-route pass.
+- The landing, login, privacy, and protected-route redirect flows showed no
+  horizontal overflow in the available 1800px browser viewport.
+- The browser integration could not set exact 360/390/768/1024/1280/1440
+  viewport widths: the viewport was constrained to a 431px minimum in the
+  earlier width pass. Those sizes remain to be repeated in a full Playwright
+  environment.
+- Authenticated signup, login, onboarding, lifecycle, refresh recovery,
+  dashboard, planner, calendar, analytics, history, profile, and settings
+  interactions remain blocked by the absence of an authorized dedicated test
+  account and credentials.
+
+### Validation
+
+- `pnpm typecheck`: passed.
+- `pnpm lint`: passed with no ESLint warnings or errors; Next reports the
+  existing `next lint` deprecation notice.
+- `pnpm test`: passed; 11 shared tests and 16 web tests passed.
+- `pnpm build`: passed; all 15 routes generated successfully.
+- No code defects were changed in this pass because public-route validation did
+  not expose a reproducible application defect.
+- A browser login attempt with the supplied dedicated test account was made
+  against the configured local Supabase environment. Supabase returned
+  `Invalid login credentials`; authenticated browser acceptance remains blocked
+  until a valid account/password or account setup/reset is authorized.
+- Credential values were not written to repository files or release reports.
+
+## Hydration defect found and fixed — 2026-12-15
+
+- Confirmed browser defect: active-session timer hydration mismatched server and
+  client values during refresh (`00:00:12` versus `00:00:14`).
+- Root cause: `useSessionTimer` initialized `now` from `Date.now()` during
+  server rendering and client hydration.
+- Fix: the timer starts with `now = null`, returns zero for the initial
+  server/client render, then initializes from `Date.now()` in `useEffect`.
+- Browser recheck: active-session start, reload, and end completed without a
+  hydration error or page error.
+- Added a focused pure timer-resolution regression test.
+
+### Outstanding product-owner decisions
+
+- Data retention period and owner.
+- Account deletion request channel and SLA.
+- Data export request channel and format.
+- Support contact and escalation owner.
+- Incident response, communication channel, and outage procedure.
+- Monitoring scope and pilot feedback process.
+- Pilot consent and approved invitation wording.
+
+## Owner decisions approved — 2026-12-15
+
+- Data retention: 30 days after pilot closure.
+- Retention owner: Pilot project owner.
+- Account deletion: support email or in-app support form, completed within
+  30 days.
+- Account-deletion owner: Pilot project owner.
+- Data export: support email or in-app support form, CSV format, completed
+  within 7 days.
+- Export owner: Pilot project owner.
+- Support channel: email; primary owner: Pilot project owner.
+- Technical escalation: Application maintainer.
+- Initial support response target: within 24 hours.
+- Incident acknowledgement and pilot user update target: within 24 hours.
+- Incident communication: email and status page.
+- Incident and rollback/maintenance owner: Application maintainer.

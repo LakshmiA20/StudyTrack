@@ -18,8 +18,14 @@ legal review, security review, or the existing database validation process.
       segment, subject, planner, and analytics data that is stored.
 - [ ] Confirm the lawful basis and retention expectations with the project
       owner before inviting external users.
+- [x] Retention decision recorded: delete pilot-account data 30 days after pilot
+      closure. Owner: Pilot project owner.
 - [ ] Document how a user requests account deletion.
+- [x] Account deletion requests accepted through support email or an in-app
+      support form. Completion SLA: within 30 days. Owner: Pilot project owner.
 - [ ] Document how a user requests an export of their study data.
+- [x] Data export requests accepted through support email or an in-app support
+      form. Export format: CSV. SLA: within 7 days. Owner: Pilot project owner.
 - [ ] Confirm that service-role credentials exist only in server/fixture
       environments and are absent from browser bundles.
 - [ ] Do not collect screenshots, keystrokes, messages, or hidden activity
@@ -28,10 +34,14 @@ legal review, security review, or the existing database validation process.
 ## Support and incident handling
 
 - [ ] Provide a support contact or feedback channel.
+- [x] Support channel: email. Primary owner: Pilot project owner. Technical
+      escalation: Application maintainer. Initial response SLA: within 24 hours.
 - [ ] Prepare a bug report template containing route, timestamp, browser,
       timezone, reproduction steps, and a redacted error message.
 - [ ] Define who triages authentication failures, incorrect metrics, and data
       consistency reports.
+- [x] Incident owner: Application maintainer. Incident acknowledgement and pilot
+      user update targets: within 24 hours. Communication: email and status page.
 - [ ] Prepare an outage message and a safe recovery procedure.
 - [ ] Define how pilot feedback becomes prioritized product work.
 

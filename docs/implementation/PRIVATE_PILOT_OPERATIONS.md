@@ -6,14 +6,14 @@ must be recorded before external users are invited.
 
 ## Required decisions before invitation
 
-- Approved privacy notice URL and reviewer:
-- Data retention period and owner:
-- Account deletion request channel and SLA:
-- Data export request channel and format:
-- Support contact and escalation owner:
-- Incident communication channel:
+- Approved privacy notice URL and reviewer: Pending owner approval.
+- Data retention period and owner: 30 days after pilot closure; owner: Pilot project owner.
+- Account deletion request channel and SLA: Support email and in-app support form; complete within 30 days; owner: Pilot project owner.
+- Data export request channel and format: Support email and in-app support form; CSV export within 7 days; owner: Pilot project owner.
+- Support contact and escalation owner: Channel: email; primary: Pilot project owner; technical escalation: Application maintainer; initial response within 24 hours.
+- Incident communication channel: Email and status page; acknowledgement within 24 hours; user update within 24 hours; owner: Application maintainer.
 - Pilot participant consent and onboarding message:
-- Rollback/maintenance procedure:
+- Rollback/maintenance procedure: Application maintainer owns maintenance and rollback.
 
 ## Support intake template
 
