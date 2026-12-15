@@ -4,38 +4,39 @@ Updated: 2026-12-15
 
 ## Assessment
 
-Overall private-pilot release status: **blocked by external evidence and owner
-decisions**.
+Overall private-pilot release status: **preview-deployed, production promotion
+and final pilot operations remain pending**.
 
 The repository has a passing baseline build, typecheck, lint, and unit test
 suite. Public browser behavior and protected-route redirects also work locally.
-It is not yet supported by authenticated browser acceptance or deployed
-performance evidence.
+Authenticated browser acceptance and location-management validation now pass
+locally and on preview. Final exact-viewport, Lighthouse, monitoring, and
+production evidence remain incomplete.
 
 ## Evidence passed
 
 - `pnpm typecheck` passed.
 - `pnpm lint` passed with no ESLint warnings or errors.
 - `pnpm test` passed with 11 shared tests and 16 web tests.
-- `pnpm build` passed and generated all 15 routes.
+- `pnpm build` passed and generated all 16 routes.
 - Public `/`, `/login`, and `/privacy` routes returned 200 in the browser.
 - Protected routes redirected to `/login` without an authenticated session.
 - No public-pass console errors or failed application requests were observed.
 - Pre-existing `scripts/run-planner-pgtap.ps1` and `a.exe` were preserved.
+- Migration 0008 was applied to linked StudyTrack Dev Supabase project
+  `ihjoxtdrmlgruhousjhb`.
+- Vercel preview deployed successfully:
+  `https://studytrack-preview-guzmp92f9-lakshmi20042006-7809s-projects.vercel.app`.
+- Preview login, privacy, support, settings, session, dashboard, history, and
+  analytics routes were browser-tested.
 
 ## Release blockers
 
-1. No authorized dedicated test account or credentials.
-   - The supplied dedicated account returned `Invalid login credentials`
-     against the configured environment.
-2. No authenticated primary-journey browser evidence.
-3. No verified 360, 390, 768, 1024, 1280, or 1440 viewport journey.
-4. No Lighthouse or throttled-mobile performance evidence.
-5. The privacy notice URL and reviewer remain unresolved.
-6. Pilot consent and invitation wording remain unresolved.
-7. Exact responsive viewport and accessibility evidence remain incomplete.
-8. Lighthouse and throttled-mobile performance evidence remain incomplete.
-9. Monitoring scope and implementation are unresolved.
+1. No verified 360, 390, 768, 1024, 1280, or 1440 viewport journey.
+2. No Lighthouse or throttled-mobile performance evidence.
+3. Monitoring scope and implementation are unresolved.
+4. Pilot-status-page service URL remains `TBD`.
+5. Final production promotion is not approved.
 
 ## Approved owner decisions
 
@@ -57,7 +58,6 @@ performance evidence.
 
 Do not present these capabilities as available during a pilot:
 
-- Location management mutations.
 - History note/rating editing.
 - Persistent calendar events.
 - Recurring events and reminders.
@@ -78,8 +78,10 @@ These remain backend contract limitations, not unresolved frontend bugs.
 - Use the existing privacy and pilot operations documents as the source of truth
   until owners replace them with approved decisions.
 
-## No hosted or destructive operations
+## Hosted operations performed
 
-No migrations, database resets, hosted database tests, destructive SQL,
-deployments, remote fetches, pushes, commits, staging, or account creation were
-performed.
+- Migration 0008 was applied with explicit confirmation to the linked
+  StudyTrack Dev Supabase project.
+- A non-protected Vercel preview was deployed for validation.
+- No database reset, hosted pgTAP reset, destructive SQL, production promotion,
+  commit, or push was performed.

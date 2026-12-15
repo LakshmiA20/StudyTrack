@@ -268,3 +268,19 @@ Updated: 2026-12-14
 - Incident acknowledgement and pilot user update target: within 24 hours.
 - Incident communication: email and status page.
 - Incident and rollback/maintenance owner: Application maintainer.
+
+## Location management implementation — 2026-12-15
+
+- Added migration 0008 with authenticated SECURITY DEFINER RPCs for location
+  create, rename, and archive operations.
+- Direct browser table writes remain revoked; location mutations use secured RPCs.
+- Added location create, rename, and archive controls to Settings.
+- Sessions continue to use the existing location selector and lifecycle RPC
+  argument.
+- History already supports location filtering/detail and now explicitly shows
+  the selected location in session detail.
+- Dashboard now shows the active/recent session location.
+- Analytics already includes the existing `byLocation` breakdown.
+- Migration 0008 was executed on the linked StudyTrack Dev Supabase project.
+- Browser create, rename, archive, session selection, Dashboard, History, and
+  Analytics location evidence was completed.

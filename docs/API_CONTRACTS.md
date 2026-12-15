@@ -51,7 +51,11 @@ Raw database errors are never shown to users.
 Session service: start(subjectId, topic, locationId, idempotencyKey), pause(sessionId, focusRating, notes, idempotencyKey), resume(sessionId, optional topic, idempotencyKey), end(sessionId, notes, idempotencyKey), delete(sessionId, idempotencyKey), and getOpen().
 
 Subject service: list, create, rename, archive. `create_subject(p_name text, p_color text default null) returns jsonb` is an authenticated SECURITY DEFINER RPC; it derives ownership from `auth.uid()`, normalizes names with `lower(btrim(name))`, and returns `{ id, name, color, isArchived }`.
-Location service: list, create, rename, archive.
+Location service: list, create, rename, archive. Migration 0008 provides
+`create_location(p_name text)`, `rename_location(p_location_id uuid, p_name text)`,
+and `archive_location(p_location_id uuid)` as authenticated SECURITY DEFINER RPCs.
+Each derives ownership from `auth.uid()`, validates nonblank 100-character
+names, and returns `{ id, name, isArchived }`.
 Settings service: getProfile, updateProfile(displayName, timezone, dailyGoalMinutes), repairProfile.
 History service: list(filter), updateNotesOrRating(sessionId, segmentId, notes, focusRating).
 

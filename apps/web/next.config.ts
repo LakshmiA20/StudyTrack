@@ -5,7 +5,11 @@ import type { NextConfig } from "next";
 const nextConfig = (phase: string): NextConfig => ({
   transpilePackages: ["@studytrack/shared", "@studytrack/validation"],
   outputFileTracingRoot: path.join(__dirname, "../../"),
-  distDir: phase === PHASE_PRODUCTION_BUILD || phase === PHASE_PRODUCTION_SERVER ? ".next-build" : ".next",
+  distDir: process.env.VERCEL
+    ? ".next"
+    : phase === PHASE_PRODUCTION_BUILD || phase === PHASE_PRODUCTION_SERVER
+      ? ".next-build"
+      : ".next",
   experimental: {
     cpus: 1
   },

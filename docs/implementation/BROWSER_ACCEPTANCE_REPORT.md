@@ -78,6 +78,27 @@ Confirmed defect fixed:
   mount. A post-fix active-session reload passed with no hydration or page
   errors.
 
+## Location and deployed-preview evidence — 2026-12-15
+
+Preview URL:
+`https://studytrack-preview-guzmp92f9-lakshmi20042006-7809s-projects.vercel.app`
+
+Supabase migration:
+- `0008_location_management.sql` applied to linked StudyTrack Dev project
+  `ihjoxtdrmlgruhousjhb`.
+- Remote migration list confirms migrations 0001 through 0008 are present.
+
+Browser evidence on the preview:
+- Login and dashboard loaded with the dedicated test account.
+- Location create succeeded.
+- Location rename succeeded.
+- Location archive succeeded and removed the location from the session selector.
+- Existing sessions retained the selected location in session data.
+- Dashboard recent sessions showed the location name.
+- History showed location filtering and location names.
+- Analytics showed the location in the by-location breakdown.
+- Privacy and support public routes rendered successfully.
+
 ## Responsive evidence
 
 The integrated browser constrained all requested widths to a larger in-browser

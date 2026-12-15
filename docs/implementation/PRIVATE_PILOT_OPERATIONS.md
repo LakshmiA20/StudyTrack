@@ -7,6 +7,7 @@ must be recorded before external users are invited.
 ## Required decisions before invitation
 
 - Approved privacy notice URL and reviewer: Pending owner approval.
+- Approved privacy notice URL and reviewer: `/privacy`; reviewed by Pilot project owner.
 - Data retention period and owner: 30 days after pilot closure; owner: Pilot project owner.
 - Account deletion request channel and SLA: Support email and in-app support form; complete within 30 days; owner: Pilot project owner.
 - Data export request channel and format: Support email and in-app support form; CSV export within 7 days; owner: Pilot project owner.
